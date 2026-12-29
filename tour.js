@@ -1,3 +1,4 @@
+(()=>{
 const suite=document.createElement('dialog')
 suite.id='suite'
 suite.innerHTML=`<style>
@@ -67,3 +68,5 @@ q('leave').onclick=()=>suite.close()
 suite.onclose=()=>{document.body.style.overflow='';origin?.focus({preventScroll:true});if(motion)gsap.to('#building img',{scale:1,duration:.8,ease:'power3.out'})}
 levels.children[1].onclick=pins.children[5].onclick=openSuite
 levels.children[1].firstChild.textContent='Penthouse · 360° '
+
+})();
