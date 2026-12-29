@@ -1,6 +1,8 @@
-# CINQ Plaza Kaduna — v3
-Static portfolio prototype. Serve the repository root with any static HTTP server.
+# CINQ Plaza | Portfolio review
+Static multipage frontend with a Vercel Node function at /api/enquiry. Local static hosting supports draft downloads. Run with the Vercel development server for the API.
 
-The hero uses three muted concept films with scroll navigation, scene buttons, pause and reduced-motion support. The exterior and interior views are illustrative. The floor explorer uses brochure concepts. Enquiries download locally and are not sent.
+## Email activation
+Only enable for an approved deployment after confirming contacts and sender domain. Configure RESEND_API_KEY, CINQ_FROM (verified sender), CINQ_TO (single monitored mailbox), TURNSTILE_SITE_KEY and TURNSTILE_SECRET for the host. Keep secrets server-side. Redeploy and test both recipient inboxes. The function checks the challenge hostname and uses a daily idempotency key to limit retries of identical requests. A successful API response means queued, not delivered. No application database or binding lease. Use the reference in the email subject to manage the thread. Monitor delivery failures in Resend.
 
-Before commercial launch confirm imagery, building details, floor uses and availability, connect the enquiry destination and confirm hosting. Free movement through a 3D model is outside this version.
+## Before public leasing
+Confirm brochure information, imagery, map pin, contact channels, fees, privacy notice, rate limits and commercial hosting. The penthouse tour and films are illustrative.
