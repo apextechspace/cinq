@@ -43,7 +43,7 @@ data.forEach((a,i)=>{let b=document.createElement('button');b.innerHTML=a[0]+'<s
 function choose(i){n=i;[...pins.children].forEach((s,k)=>{s.classList.toggle('lit',k===i);levels.children[6-k].classList.toggle('active',k===i)});let [f,r,m,img]=data[i];info.textContent=r+' · '+m+' concept';floor.textContent=f+' / Concept';room.textContent=r;detail.textContent='Suggested layout · '+m;scene.src=img+'.jpg';count.textContent=(i+1)+' / 7'}
 choose(n);
 if(motion){new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){animate(e.target,{y:32,opacity:0});obs.unobserve(e.target)}}),{threshold:.1}).observe(document.querySelector('.story'))}
-function enter(){if(motion)gsap.fromTo('#building img',{scale:1},{scale:1.45,yoyo:true,repeat:1,duration:.65,transformOrigin:pins.children[n].style.left+' '+pins.children[n].style.top});tour.scrollIntoView({behavior:motion?'smooth':'instant'});animate(scene,{scale:1.45,duration:1.6})}
+function enter(){if(n===5)return openSuite();if(motion)gsap.fromTo('#building img',{scale:1},{scale:1.45,yoyo:true,repeat:1,duration:.65,transformOrigin:pins.children[n].style.left+' '+pins.children[n].style.top});tour.scrollIntoView({behavior:motion?'smooth':'instant'});animate(scene,{scale:1.45,duration:1.6})}
 function move(d){choose((n+d+7)%7);animate(scene,{scale:1.18})}
 function ask(s){unit.value=s?data[n].slice(0,3).join(' — '):'';statusText.textContent='';enquiry.showModal()}
 request.onsubmit=e=>{e.preventDefault();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['CINQ Plaza leasing enquiry',unit.value,person.value,contact.value,notes.value].join('\n')],{type:'text/plain'}));a.download='CINQ-enquiry.txt';a.click();statusText.textContent='Enquiry prepared for download. No details sent.'}
@@ -57,4 +57,4 @@ if(motion){document.documentElement.style.scrollBehavior='smooth';const update=(
  show(lobby>=.5?2:orbit>=.5?1:0)
  document.querySelector('h1').style.opacity=.55+.45*Math.abs(1-2*(lobby||orbit))
 };window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update()}
-</script></html>
+</script><script src="tour.js"></script></html>
