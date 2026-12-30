@@ -1,6 +1,6 @@
 (()=>{
  const el=id=>document.getElementById(id),form=el('request'),msg=el('statusText'),submit=el('sendRequest')
- const values=()=>({kind:el('purpose').value,unit:el('unit').value,person:el('person').value,business:el('business').value,email:el('contact').value,phone:el('phone').value,fit:el('fit').value,size:el('areaSqm').value,date:el('purpose').selectedIndex?el('visitDate').value:'',consent:el('consent').checked})
+ const values=()=>({kind:el('purpose').value,unit:el('unit').value+(el('preferredFloor')&&!el('preferredFloor').hidden?' — '+el('preferredFloor').textContent:''),person:el('person').value,business:el('business').value,email:el('contact').value,phone:el('phone').value,fit:el('fit').value,size:el('areaSqm').value,date:el('purpose').selectedIndex?el('visitDate').value:'',consent:el('consent').checked})
  el('download').onclick=()=>{
  const {consent,...draft}=values()
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['CINQ Plaza, Kaduna\n'+Object.entries(draft).map(([k,v])=>(({unit:'INTENDED SPACE USE',person:'FULL NAME',business:'BUSINESS NAME',size:'SIZE (m²)'})[k]||k.toUpperCase())+': '+v).join('\n')],{type:'text/plain'}));a.download='CINQ-enquiry.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);msg.textContent='Draft prepared. No information has been sent.'
