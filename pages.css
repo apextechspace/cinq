@@ -2,4 +2,6 @@
 @media(max-width:920px){.intro,.tiles{grid-template-columns:1fr 1fr}.guide nav{display:block}.links{gap:16px}.guide nav .links{margin-top:20px}}
 @media(max-width:680px){.intro,.tiles{grid-template-columns:1fr}.intro img{min-height:0;height:34vh;grid-row:1}.intro>div,.guide section,.sitefoot{padding:32px 6%}.links{gap:16px;font-size:14px}.guide h1{font-size:48px}.guide nav .links{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;gap:14px 8px}.guide .links a{width:fit-content}}
 
-.plaza-mark{display:block;width:104px;height:auto;max-width:100%;object-fit:contain}.sitefoot .plaza-mark{width:116px}#film nav .plaza-mark{filter:brightness(0) invert(1) drop-shadow(0 1px 5px #0004)}@media(max-width:740px){nav .plaza-mark{width:84px}}@media(max-height:600px){#film nav .plaza-mark{width:68px}}
+.plaza-mark{display:block;width:104px;height:auto;max-width:100%;object-fit:contain}.sitefoot .plaza-mark{width:116px}#film nav .plaza-mark{filter:none;background:#fff;border-radius:5px;padding:7px 12px;box-sizing:content-box}@media(max-width:740px){nav .plaza-mark{width:84px}}@media(max-height:600px){#film nav .plaza-mark{width:60px;padding:4px 9px}}
+
+:root{--cinq-ink:#2A2C3B}a:has(>.plaza-mark):hover{opacity:1}
