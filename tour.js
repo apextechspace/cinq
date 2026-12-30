@@ -60,13 +60,13 @@ cv.onlostpointercapture=()=>drag=null
 suite.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pan(({ArrowLeft:-.12,ArrowRight:.12})[e.key]||0,({ArrowUp:-.02,ArrowDown:.02})[e.key]||0)}}
 function openSuite(){
  if(locked||suite.open)return
- locked=true;choose(5);origin=document.activeElement
+ locked=true;choose(4);origin=document.activeElement
  const reveal=()=>{locked=false;suite.showModal();document.body.style.overflow='hidden';sizeSuite();visit(false);cv.focus();if(motion)gsap.fromTo(suite,{opacity:0},{opacity:1,duration:.4})}
  if(motion)gsap.to('#building img',{scale:2.6,transformOrigin:'48% 12%',duration:.7,ease:'power2.in',onComplete:reveal});else reveal()
 }
 q('leave').onclick=()=>suite.close()
 suite.onclose=()=>{document.body.style.overflow='';origin?.focus({preventScroll:true});if(motion)gsap.to('#building img',{scale:1,duration:.8,ease:'power3.out'})}
-levels.children[1].onclick=pins.children[5].onclick=openSuite
-levels.children[1].firstChild.textContent='Penthouse · 360° '
+levels.children[0].onclick=pins.children[4].onclick=openSuite
+levels.children[0].firstChild.textContent='Penthouse · 360° '
 
 })();

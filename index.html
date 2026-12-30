@@ -15,8 +15,8 @@ header:before{background:linear-gradient(#09101d70,transparent 32%,#060f1a99),li
 <dialog id=plan><button class="pill dark" id=close onclick="plan.close()">Close ×</button><img src=plan.png alt="Original brochure floor plans"></dialog>
 <dialog id=enquiry><div class=row><strong>Lease a space</strong><button onclick="enquiry.close()">Close ×</button></div><p id=notice>Preview mode. Save your request locally. No details will be sent or appointment booked.</p><form id=request><label>Request<select id=purpose><option>Leasing enquiry</option><option>Viewing request</option></select></label><label>Preferred viewing date<input type=date id=visitDate></label><label>Space of interest<input id=unit required></label><label>Name and business<input id=person required></label><label>Email<input id=contact type=email required maxlength=200></label><label>Phone (optional)<input id=phone type=tel maxlength=35></label><label>Fit-out preference<select id=fit><option>Discuss options</option><option>My own design and contractor</option><option>CINQ design only</option><option>CINQ design and fit-out</option><option>My design with CINQ fit-out</option></select></label><label>Space requirements<textarea maxlength=1200 id=notes placeholder="Business type, size and preferred viewing date"></textarea></label><label id=permission hidden><input id=consent type=checkbox>I agree to share these details with CINQ management for this request and receive an email acknowledgement.</label><div id=verification></div><button hidden id=sendRequest class="pill dark">Send request ↗</button> <button type=button id=download>Save draft ↓</button><p role=status id=statusText></p></form></dialog>
 <script src=gsap.js></script><script>
-const data=[['Basement','Takeaway kitchen','80 m²',344],['Ground floor','Supermarket','240 m²',352],['First floor','Dental clinic','80 m²',343],['Second floor','Homeware & décor','100 m²',259],['Third floor','Fashion boutique','80 m²',257],['Penthouse','Wellness terrace','40 m² inside + 60 m² outside',350],['Outdoor','Urban Farm','1,000+ m²',258]]
-let n=1,j=0,angle=-34,x=null;const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const data=[['Ground floor','Supermarket','240 m²',352],['First floor','Dental clinic','80 m²',343],['Second floor','Homeware & décor','100 m²',259],['Third floor','Fashion boutique','80 m²',257],['Penthouse','Wellness terrace','40 m² inside + 60 m² outside',350]]
+let n=0,j=0,angle=-34,x=null;const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function animate(el,o){if(motion)gsap.from(el,{duration:1,ease:'power3.out',overwrite:true,...o})}
 animate('main>*',{y:40,opacity:0,stagger:.1});
 
@@ -39,12 +39,12 @@ function slide(d){let i=(j+d+3)%3;if(motion)window.scrollTo({top:film.offsetTop+
 movies.forEach((v,i)=>v.ontimeupdate=()=>{if(i===j)meter.style.width=(100*v.currentTime/(v.duration||8))+'%'})
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero)
 document.addEventListener('visibilitychange',sync);sync()
-data.forEach((a,i)=>{let b=document.createElement('button');b.innerHTML=a[0]+'<span>↗</span>';b.onclick=()=>choose(i);levels.prepend(b);let pin=b.cloneNode(false);pin.textContent=['B','G','1','2','3','P','✳'][i];pin.setAttribute('aria-label',a[0]);pin.style.left=[42,62,64,64,64,48,79][i]+'%';pin.style.top=[84,63,49,36,23,12,80][i]+'%';pin.onclick=()=>choose(i);pins.append(pin)})
-function choose(i){n=i;[...pins.children].forEach((s,k)=>{s.classList.toggle('lit',k===i);levels.children[6-k].classList.toggle('active',k===i)});let [f,r,m,img]=data[i];info.textContent=r+' · '+m+' concept';floor.textContent=f+' / Concept';room.textContent=r;detail.textContent='Suggested layout · '+m;scene.src=img+'.jpg';count.textContent=(i+1)+' / 7'}
+data.forEach((a,i)=>{let b=document.createElement('button');b.innerHTML=a[0]+'<span>↗</span>';b.onclick=()=>choose(i);levels.prepend(b);let pin=b.cloneNode(false);pin.textContent=['G','1','2','3','P'][i];pin.setAttribute('aria-label',a[0]);pin.style.left=[62,64,64,64,48][i]+'%';pin.style.top=[63,49,36,23,12][i]+'%';pin.onclick=()=>choose(i);pins.append(pin)})
+function choose(i){n=i;[...pins.children].forEach((s,k)=>{s.classList.toggle('lit',k===i);levels.children[4-k].classList.toggle('active',k===i)});let [f,r,m,img]=data[i];info.textContent=r+' · '+m+' concept';floor.textContent=f+' / Concept';room.textContent=r;detail.textContent='Suggested layout · '+m;scene.src=img+'.jpg';count.textContent=(i+1)+' / 5'}
 choose(n);
 if(motion){new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){animate(e.target,{y:32,opacity:0});obs.unobserve(e.target)}}),{threshold:.1}).observe(document.querySelector('.story'))}
-function enter(){if(n===5)return openSuite();if(motion)gsap.fromTo('#building img',{scale:1},{scale:1.45,yoyo:true,repeat:1,duration:.65,transformOrigin:pins.children[n].style.left+' '+pins.children[n].style.top});tour.scrollIntoView({behavior:motion?'smooth':'instant'});animate(scene,{scale:1.45,duration:1.6})}
-function move(d){choose((n+d+7)%7);animate(scene,{scale:1.18})}
+function enter(){if(n===4)return openSuite();if(motion)gsap.fromTo('#building img',{scale:1},{scale:1.45,yoyo:true,repeat:1,duration:.65,transformOrigin:pins.children[n].style.left+' '+pins.children[n].style.top});tour.scrollIntoView({behavior:motion?'smooth':'instant'});animate(scene,{scale:1.45,duration:1.6})}
+function move(d){choose((n+d+5)%5);animate(scene,{scale:1.18})}
 function ask(s){unit.value=s?data[n].slice(0,3).join(' — '):'';statusText.textContent='';enquiry.showModal()}
 
 if(motion){document.documentElement.style.scrollBehavior='smooth';const update=()=>{
@@ -58,21 +58,20 @@ if(motion){document.documentElement.style.scrollBehavior='smooth';const update=(
  document.querySelector('h1').style.opacity=.55+.45*Math.abs(1-2*(lobby||orbit))
 };window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update()}
 </script><script src="tour.js"></script><script>(()=>{
-const groups=['Food','Retail','Health','Retail','Retail','Health','Farm']
-const slugs=['kitchen','supermarket','dental','homeware','fashion','penthouse','garden']
+const groups=['Retail','Health','Retail','Retail','Health']
+const slugs=['supermarket','dental','homeware','fashion','penthouse']
 const descriptions=[
-'Plan a compact kitchen with a separate collection point. Ask the team about extraction, drainage and delivery access.',
+
 'Explore a layout with space for aisles, checkouts and stock. Confirm goods access and cold storage requirements before fitting out.',
 'Consider a reception area, private treatment room and sterilisation space. Confirm plumbing, power and clinical fit-out requirements with management.',
 'Use distinct display areas for furniture, lighting and accessories. Check lift dimensions and loading access for large pieces.',
 'Picture a window display leading to clothing rails, fitting rooms and a consultation area. Ask about shopfront signage and lighting.',
-'Explore a wellness lounge that opens onto a rooftop terrace. The linked panoramas illustrate one possible fit-out.',
-'Ask about water access, growing conditions and permitted uses for the Urban Farm.']
+'Explore a wellness lounge that opens onto a rooftop terrace. The linked panoramas illustrate one possible fit-out.']
 const root=document.querySelector('.catalog'),filters=document.querySelector('.choices')
 const play=(el,opts)=>{if(motion)gsap.fromTo(el,opts,{opacity:1,y:0,scale:1,clipPath:'inset(0% 0% 0% 0%)',duration:.85,ease:'power3.out',overwrite:'auto',stagger:.07,clearProps:'transform,opacity,clipPath'})}
 const details=document.querySelector('#copySpace'),walk=document.querySelector('#walk')
 function refresh(){
- details.textContent=descriptions[n];walk.hidden=n!==5
+ details.textContent=descriptions[n];walk.hidden=n!==4
  document.querySelector('#scene').alt=data[n][1]+' · illustrative brochure view'
 }
 const oldChoose=choose
@@ -80,7 +79,7 @@ choose=i=>{oldChoose(i);refresh()}
 refresh()
 function display(i){
  choose(i)
- if(i===5){openSuite();return}
+ if(i===4){openSuite();return}
  const hash='#space-'+slugs[i]
  if(location.hash!==hash)history.pushState(null,'',hash)
  const top=scrollY+tour.getBoundingClientRect().top+Math.min(0,(tour.offsetHeight-innerHeight)/2)
@@ -93,16 +92,16 @@ function route(){const i=slugs.indexOf(location.hash.slice(7));if(location.hash.
 addEventListener('hashchange',route)
 if(location.hash.startsWith('#space-'))requestAnimationFrame(route)
 enter=()=>display(n)
-move=d=>{choose((n+d+7)%7);history.replaceState(null,'','#space-'+slugs[n]);play('#scene',{opacity:.25,scale:1.1});play('#tour article',{opacity:0,y:18})}
-for(const i of [4,2,5,1,3,6,0]){
+move=d=>{choose((n+d+5)%5);history.replaceState(null,'','#space-'+slugs[n]);play('#scene',{opacity:.25,scale:1.1});play('#tour article',{opacity:0,y:18})}
+for(const i of [3,1,4,0,2]){
  const [f,name,m,img]=data[i],el=document.createElement('button')
  el.className='space';el.dataset.group=groups[i]
- el.innerHTML='<figure><img loading="lazy" alt="" src="'+img+'.jpg"><b>'+(i===5?'360°':'↗')+'</b></figure><small>'+f+' · '+m+'</small><span>'+name+'</span>'
+ el.innerHTML='<figure><img loading="lazy" alt="" src="'+img+'.jpg"><b>'+(i===4?'360°':'↗')+'</b></figure><small>'+f+' · '+m+'</small><span>'+name+'</span>'
  el.onclick=()=>display(i)
  for(const [event,scale] of [['pointerenter',1.08],['pointerleave',1]])el.addEventListener(event,()=>{if(motion)gsap.to(el.querySelector('img'),{scale,duration:.7,overwrite:true,ease:'power3.out'})})
  root.append(el)
 }
-for(const [key,label] of [['All','All spaces'],['Retail','Retail'],['Health','Health & wellness'],['Food','Food & leisure'],['Farm','Urban Farm']]){
+for(const [key,label] of [['All','All spaces'],['Retail','Retail'],['Health','Health & wellness']]){
  const btn=document.createElement('button');btn.textContent=label;btn.setAttribute('aria-pressed',key==='All')
  btn.onclick=()=>{for(const item of filters.children)item.setAttribute('aria-pressed',item===btn)
  for(const el of root.children)el.hidden=key!=='All'&&el.dataset.group!==key
@@ -124,7 +123,7 @@ const params=new URLSearchParams(location.search)
 if(params.has('plans'))plan.showModal()
 if(params.has('penthouse'))openSuite()
 if(params.has('request')){
- const key=params.get('space'),idx=['kitchen','supermarket','dental','homeware','fashion','penthouse','garden'].indexOf(key)
+ const key=params.get('space'),idx=['supermarket','dental','homeware','fashion','penthouse'].indexOf(key)
  if(idx>=0)choose(idx)
  ask(idx>=0,params.get('request')==='view')
  if(key==='pharmacy'||key==='fitness')unit.value=key==='pharmacy'?'Pharmacy · 200 m²':'Fitness centre · 160 m²'
