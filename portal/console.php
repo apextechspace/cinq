@@ -23,7 +23,9 @@ try{
         }
         echo "Login $email\nStore this password privately now: $pass\n";break;
     case 'worker':
-        pump(function($m){if(!prepareMail($m)->send())throw new RuntimeException('Send failed');});break;
+        pump('sendQueuedMail');
+        if(!touch(ROOT_HOME.'/.cinq-worker'))throw new RuntimeException('Unable to record worker time');
+        break;
     case 'check':
         echo "Active accounts: ".run('SELECT COUNT(*) FROM cq_users WHERE active=1')->fetchColumn()."\n";
         $mail=prepareMail(['recipient'=>mailbox(),'reply_address'=>mailbox(),'subject'=>'Check','body'=>'Check']);

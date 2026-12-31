@@ -43,7 +43,9 @@ function manage(string $action,bool $admin):string {
             return '?page=Outbox';
         }
         if($action==='retry'){
-            run("UPDATE cq_mail SET state='Queued',attempts=0,due=? WHERE id=? AND state IN ('Failed','Review')",[now(),$id]);
+            $retry=run("UPDATE cq_mail SET state='Queued',attempts=0,due=? WHERE id=? AND state IN ('Failed','Review')",[now(),$id]);
+            if(!$retry->rowCount())throw new InvalidArgumentException("Refresh Outbox before retrying.");
+            PendingMail::$ids[]=$id;
             audit("Retry requested for message $id"); return '?page=Outbox';
         }
         if(!$admin)throw new InvalidArgumentException('Administrator access required.');

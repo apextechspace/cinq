@@ -31,3 +31,16 @@ try{manage('floor',false);throw new RuntimeException('permission failure');}catc
 manage('floor',true);
 try{recordRequest(['unit'=>'New']+$d);throw new RuntimeException('occupied');}catch(InvalidArgumentException){echo "PASS occupied floor\n";}
 $_POST['availability']='Enquire';manage('floor',true);
+queueMail(null,mailbox(),'Dispatch test','Local only');
+$job=(int)db()->lastInsertId();
+$hits=0;
+$overlap=function()use(&$hits,$job){
+    ++$hits;
+    pump(function()use(&$hits){++$hits;},[$job]);
+};
+pump($overlap,[$job]);
+pump($overlap,[$job]);
+checkIt($hits===1,'overlapping dispatch and replay claim once');
+run("UPDATE cq_mail SET state='Sending',due=? WHERE id=?",[now(),$job]);
+pump($overlap);
+checkIt($hits===1&&run('SELECT state FROM cq_mail WHERE id=?',[$job])->fetchColumn()==='Review','abandoned send requires review');

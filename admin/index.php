@@ -86,7 +86,7 @@ else:?>
 <?php if($page==='Overview'):?>
 <div class="stats"><?php foreach(['Enquiries'=>'1','New'=>"status='New'",'Upcoming viewings'=>'appointment>=CURRENT_TIMESTAMP','Converted'=>"status='Converted'"] as $label=>$where):?>
 <section><small><?=$label?></small><strong><?=run('SELECT COUNT(*) FROM cq_requests WHERE '.($label==='Upcoming viewings'?'appointment>=?':$where),$label==='Upcoming viewings'?[now()]:[])->fetchColumn()?></strong></section><?php endforeach;?></div>
-<p><a href="?page=Outbox"><?=run("SELECT COUNT(*) FROM cq_mail WHERE state IN ('Failed','Review')")->fetchColumn()?> emails need attention · Open outbox →</a></p><h2>Recent enquiries</h2>
+<p><a href="?page=Outbox"><?=run("SELECT COUNT(*) FROM cq_mail WHERE state IN ('Failed','Review') OR (state='Queued' AND due<=?)",[date('Y-m-d H:i:s',time()-600)])->fetchColumn()?> emails need attention · Open outbox →</a></p><h2>Recent enquiries</h2>
 <?php endif;
 $offset=max(0,(int)($_GET['start']??0));
 if(in_array($page,['Overview','Enquiries','Viewings','Contacts'])):
@@ -110,9 +110,12 @@ $template=run('SELECT body FROM cq_templates WHERE title=?',[$_GET['template']??
 <p>Use a template</p><?php foreach(run('SELECT title FROM cq_templates') as $t):?><a class="chip" href="?<?=e(http_build_query(['page'=>'Compose','reply'=>$reply,'to'=>$to,'template'=>$t['title']]))?>"><?=e($t['title'])?></a><?php endforeach;?>
 <form method="post" class="panel"><?php fields('compose',$reply);?><label>To<input type="email" required name="to" <?=$reply?'readonly':''?> value="<?=e($to)?>"></label><label>Subject<input name="subject" required maxlength="200"></label><label>Message<textarea required rows="9" name="body"><?=e($template)?></textarea></label><button>Queue email →</button></form>
 <?php elseif($page==='Outbox'):?>
+<?php $stamp=ROOT_HOME.'/.cinq-worker';$last=is_file($stamp)?filemtime($stamp):0; ?>
+<p>Last backup worker run · <?=$last?date('d M Y, H:i:s',$last).' WAT':'No run recorded'?></p>
+<?php if($last<time()-720):?><p role="alert">Check the five-minute cron job. Automatic retries may be delayed.</p><?php endif;?>
 <p>Sent means accepted by the mail server. Check the mailbox before retrying a message marked Review.</p>
 <?php $rows=run("SELECT * FROM cq_mail ORDER BY id DESC LIMIT 26 OFFSET ".$offset)->fetchAll();
-foreach(array_slice($rows,0,25) as $m):?><details><summary><?=e($m['state'].' · '.$m['recipient'].' · '.$m['subject'])?></summary><p><?=e($m['created'])?> · Attempts <?=$m['attempts']?></p><pre><?=e($m['body'])?></pre>
+foreach(array_slice($rows,0,25) as $m):?><details><summary><?=e($m['state'].' · '.$m['recipient'].' · '.$m['subject'])?></summary><p>Created <?=e($m['created'])?> · Attempts <?=$m['attempts']?><?php if($m['state']==='Sent'):?> · Sent <?=e($m['sent'])?><?php elseif($m['state']==='Queued'):?> · Due <?=e($m['due'])?><?php endif;?> WAT</p><pre><?=e($m['body'])?></pre>
 <?php if(in_array($m['state'],['Review','Failed'])):?><form method="post"><?php fields('retry',$m['id']);?><button>Retry</button></form><?php endif;?></details><?php endforeach;
 elseif($page==='Floors'):?>
 <p>Annual rent in NGN per m². Changes apply to the public calculator.</p>

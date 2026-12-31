@@ -32,10 +32,28 @@ function db(): PDO {
 function run(string $sql,array $args=[]): PDOStatement {
     $q=db()->prepare($sql); $q->execute($args); return $q;
 }
+// Collect only the mail created by this transaction. A rollback discards the IDs.
+final class PendingMail { public static array $ids=[]; }
 function atomic(callable $work): mixed {
     db()->beginTransaction();
-    try { $out=$work(); db()->commit(); return $out; }
-    catch(Throwable $e){ if(db()->inTransaction())db()->rollBack(); throw $e; }
+    PendingMail::$ids=[];
+    try { $out=$work(); db()->commit(); }
+    catch(Throwable $e){ PendingMail::$ids=[]; if(db()->inTransaction())db()->rollBack(); throw $e; }
+    $ids=PendingMail::$ids;
+    PendingMail::$ids=[];
+    if($ids && PHP_SAPI!=='cli'){
+        ignore_user_abort(true);
+        register_shutdown_function(static function()use($ids){
+            try{
+                if(session_status()===PHP_SESSION_ACTIVE)session_write_close();
+                if(function_exists('fastcgi_finish_request'))fastcgi_finish_request();
+                elseif(function_exists('litespeed_finish_request'))litespeed_finish_request();
+                require_once __DIR__.'/mail.php';
+                pump('sendQueuedMail',$ids);
+            }catch(Throwable $e){error_log('CINQ mail dispatch interrupted. Check Outbox and worker.');}
+        });
+    }
+    return $out;
 }
 function now():string {return date('Y-m-d H:i:s');}
 function audit(string $event):void {
@@ -54,6 +72,7 @@ function queueMail(?int $id,string $to,string $subject,string $body,?string $rep
     $reply??=mailbox();
     if(!address($to)||!address($reply)||preg_match('/[\r\n]/',$subject)) throw new InvalidArgumentException('Invalid email');
     run('INSERT INTO cq_mail(request_id,recipient,reply_address,subject,body,created,due) VALUES(?,?,?,?,?,?,?)',[$id,$to,$reply,$subject,$body,now(),now()]);
+    PendingMail::$ids[]=(int)db()->lastInsertId();
 }
 function e(mixed $v):string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function webHeaders():void {

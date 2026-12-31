@@ -24,7 +24,7 @@ Store the generated password privately. Visit https://www.cinqplaza.com/admin/ a
 
 ## Verify and operate
 
-Check /api/enquiry.php returns ready true and test the public form with an address you control. Verify the reference, both inboxes and Outbox. A viewing request requires management confirmation. SMTP acceptance does not guarantee inbox placement. Review ambiguous deliveries in webmail before retrying. The worker attempts up to 15 jobs per run, with four attempts per job. Inbox shows headers and a webmail link. Keep backups private and restrict access to personal data and report downloads.
+Check /api/enquiry.php returns ready true and test the public form with an address you control. Verify the reference, both inboxes and Outbox. A viewing request requires management confirmation. SMTP acceptance does not guarantee inbox placement. Review ambiguous deliveries in webmail before retrying. New requests, viewing updates, manual messages and retries trigger SMTP dispatch after commit. Keep cron enabled for missed or deferred sends. Outbox shows the last successful CLI worker run (including manual runs) and warns after 12 minutes. The worker attempts up to 15 jobs per run, with four attempts per job. Inbox shows headers and a webmail link. Keep backups private and restrict access to personal data and report downloads.
 
 The production site reads floor prices from the database. Vercel retains the separate Node preview using Resend and static sample configuration. Preview submissions do not populate production. The PHP mailer includes PHPMailer 7.5.3 sources and license under portal/mail. No Composer install required.
 

@@ -44,20 +44,29 @@ HTML;
     }
     return $mail;
 }
-function pump(callable $deliver):void {
-    if(!run("SELECT GET_LOCK('cinq_plaza_outbox',0)")->fetchColumn())return;
-    try{
-        run("UPDATE cq_mail SET state='Review' WHERE state='Sending'");
+function sendQueuedMail(array $job):void {
+    if(!prepareMail($job)->send())throw new RuntimeException('Send failed');
+}
+function pump(callable $deliver,?array $ids=null):void {
+    if($ids===null){
+        // Only the scheduled worker handles the backlog and uncertain deliveries.
+        run("UPDATE cq_mail SET state='Review' WHERE state='Sending' AND due<=?",[now()]);
         run('DELETE FROM cq_limits WHERE expires<?',[time()]);
-        foreach(run("SELECT * FROM cq_mail WHERE state='Queued' AND due<=? ORDER BY id LIMIT 15",[now()])->fetchAll() as $m){
-            run("UPDATE cq_mail SET state='Sending',attempts=attempts+1 WHERE id=?",[$m['id']]);
-            try{$deliver($m);}
-            catch(Throwable $e){
-                $attempt=1+$m['attempts'];
-                run('UPDATE cq_mail SET state=?,due=? WHERE id=?',[$attempt>=4?'Failed':'Queued',date('Y-m-d H:i:s',time()+60*(4**$attempt)),$m['id']]);
-                continue;
-            }
-            run("UPDATE cq_mail SET state='Sent',sent=? WHERE id=?",[now(),$m['id']]);
+        $ids=run("SELECT id FROM cq_mail WHERE state='Queued' AND due<=? ORDER BY due,id LIMIT 15",[now()])->fetchAll(PDO::FETCH_COLUMN);
+    }
+    foreach($ids as $id){
+        // One atomic claim per message, even when a browser and cron overlap.
+        $lease=date('Y-m-d H:i:s',time()+900);
+        $claim=run("UPDATE cq_mail SET state='Sending',attempts=attempts+1,due=? WHERE id=? AND state='Queued' AND due<=?",[$lease,$id,now()]);
+        if(!$claim->rowCount())continue;
+        $m=run('SELECT * FROM cq_mail WHERE id=?',[$id])->fetch();
+        try{$deliver($m);}
+        catch(Throwable $e){
+            $attempt=(int)$m['attempts'];
+            run("UPDATE cq_mail SET state=?,due=? WHERE id=? AND state='Sending' AND due=?",[$attempt>=4?'Failed':'Queued',date('Y-m-d H:i:s',time()+60*(4**$attempt)),$id,$lease]);
+            error_log("CINQ SMTP attempt $attempt failed for outbox item $id");
+            continue;
         }
-    }finally{run("SELECT RELEASE_LOCK('cinq_plaza_outbox')");}
+        run("UPDATE cq_mail SET state='Sent',sent=? WHERE id=? AND state='Sending' AND due=?",[now(),$id,$lease]);
+    }
 }
