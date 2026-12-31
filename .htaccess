@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule ^(portal|tests)(/|$) - [F,L,NC]
+RewriteRule ^api/enquiry\.js$ - [F,L,NC]

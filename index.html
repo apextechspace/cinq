@@ -121,7 +121,7 @@ date.min=new Date().toLocaleDateString("sv-SE");purpose.onchange=()=>{date.paren
 purpose.onchange()
 const oldAsk=ask
 ask=(s=false,viewing=false)=>{purpose.selectedIndex=viewing?1:0;purpose.onchange();oldAsk(s);enquiry.scrollTop=0;play(enquiry,{opacity:0,y:18})}
-})();</script><script src="forms.js"></script><script>
+})();</script><script src="forms.js?v=portal1"></script><script>
 (()=>{
 const params=new URLSearchParams(location.search)
 if(params.has('plans'))plan.showModal()
@@ -159,21 +159,36 @@ if(live || location.hash==='#estimate'){
  const money=n=>'₦'+n.toLocaleString('en-NG',{maximumFractionDigits:2})
  const meter={value:0}
  let quote=''
+ const availability={}
+ const useDatabase=['www.cinqplaza.com','cinqplaza.com'].includes(location.hostname)
+ if(useDatabase)pricing.byFloor={}
+ window.cinqConfig?.then(config=>{
+  for(const row of config.floors||[]){
+   if(!levels.includes(row.floor))continue
+   pricing.byFloor[row.floor]=Number(row.rate)
+   availability[row.floor]=row.availability
+   const option=floor.options[levels.indexOf(row.floor)+1]
+   option.disabled=row.availability==='Occupied'
+   option.textContent=row.floor+(row.availability==='Enquire'?'':' · '+row.availability)
+  }
+  update()
+ })
  function update(){
   const level=levels[floor.value]
   const area=Number(size.value),rate=pricing.byFloor[level]??pricing.rate
   const limit=level==="Basement"?80:level==="Penthouse"?100:380
-  const valid=area<=limit&&area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
+  const occupied=availability[level]==='Occupied'
+  const valid=!occupied&&area<=limit&&area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
   slider.max=String(limit)
   slider.value=valid?area:40
   const period=live?' per '+pricing.period:''
   el('rentLabel').textContent=live?'Estimated annual rent':'Sample rent · review only'
   el('rentWarning').textContent=live?feeNotice:'Review only. Billing period pending confirmation.'
-  save.disabled=!valid
+  save.disabled=!valid;el("findForm").querySelector('button:not([type=button])').disabled=occupied
   if(window.gsap)gsap.killTweensOf(meter)
   const output=el('rentTotal')
   if(!valid){
-   output.textContent='—';el('rentDetails').textContent=level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see annual rent.';quote='';return
+   output.textContent='—';el('rentDetails').textContent=occupied?'This floor is currently occupied.':level&&useDatabase&&!rate?'Please contact the leasing team for the current rate.':level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see annual rent.';quote='';return
   }
   const rent=area*rate
   el('rentDetails').textContent=area+' m² × '+money(rate)+' per m² per year'
@@ -288,3 +303,4 @@ pic.ontouchend=e=>{const d=x-e.changedTouches[0].clientX;if(Math.abs(d)>48)show(
 if(location.hash==='#walkthrough')open()
 })()
 </script></html>
+

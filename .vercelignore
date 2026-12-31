@@ -1,0 +1,5 @@
+portal/
+tests/
+admin/
+api/*.php
+.htaccess
