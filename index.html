@@ -9,18 +9,18 @@ header:before{background:linear-gradient(#09101d70,transparent 32%,#060f1a99),li
 <div id=film><header><div id=shots><video muted playsinline loop preload="auto" poster="arrival.jpg" src="arrival.mp4"></video><video muted playsinline loop preload="metadata" poster="orbit.jpg" src="orbit.mp4"></video><video muted playsinline loop preload="metadata" poster="lobby.jpg" src="lobby.mp4"></video></div><nav><a href="/" aria-label="Cinq Plaza home"><img class="plaza-mark" src="/cinq-plaza.png" alt="Cinq Plaza" width="104" height="58"></a><div><a href="about.html">The Plaza</a><a href="#explore">Explore floors</a><a href="spaces.html">Spaces</a><a href="leasing.html">Leasing</a><a href="contact.html">Contact</a><button onclick="plan.showModal()">Floor plans</button></div><button class=pill onclick="document.getElementById('finder').showModal()">Find your space ↗</button></nav>
 <main><small>Kaduna, Nigeria　 /　 Commercial spaces</small><h1>Room for<br><i>ambition.</i></h1><a class=pill href="#explore">Explore The Plaza　　 ↓</a></main>
 <footer><small id=caption>01 / 03　 Arrival · AI concept</small><span id=meter></span><div class=row><button id=pause aria-label="Pause video">Ⅱ</button><button aria-label="Previous scene" onclick="slide(-1)">←</button><button aria-label="Next scene" onclick="slide(1)">→</button></div></footer></header></div>
-<div class=quick><div class="links"><a class="" href="about.html">The Plaza</a><a class="" href="facilities.html">Facilities</a><a class="" href="spaces.html">Spaces</a><a class="" href="gallery.html">Gallery</a><a class="" href="location.html">Location</a><a class="" href="leasing.html">Leasing</a><a class="" href="contact.html">Contact</a></div></div><section id=about><small>The Plaza　 /　 Kaduna, Nigeria</small><div class=story><h2>From shopfront<br>to <i>Urban Farm.</i></h2><p>CINQ brings retail, wellness and hospitality together around a landscaped courtyard. Start with a single 40 m² unit or ask about combining adjacent spaces for a larger business.</p></div><figure class="pan" id="plazaView"><img src="media/plaza-urban.webp" loading="lazy" alt="CINQ Plaza with an illustrated urban streetscape"><figcaption><span aria-live="polite">AI neighbourhood concept</span><button type="button">View actual photo ↗</button></figcaption></figure>
+<div class=quick><div class="links"><a class="" href="about.html">The Plaza</a><a class="" href="facilities.html">Facilities</a><a class="" href="spaces.html">Spaces</a><a class="" href="gallery.html">Gallery</a><a class="" href="location.html">Location</a><a class="" href="leasing.html">Leasing</a><a class="" href="contact.html">Contact</a></div></div><section id=about><small>The Plaza　 /　 Kaduna, Nigeria</small><div class=story><h2>From shopfront<br>to <i>Urban Farm.</i></h2><p>CINQ brings retail, wellness and hospitality together around a landscaped courtyard. Start with a single 40 m² unit or ask about combining adjacent spaces for a larger business.</p></div><figure class="pan" id="plazaView"><img src="media/plaza-urban.webp" loading="lazy" alt="CINQ Plaza with an illustrated urban streetscape"><figcaption><button type="button">View actual photo ↗</button></figcaption></figure><div id="plazaNote" aria-live="polite">AI-enhanced surroundings</div>
 <style>
 #plazaView{position:relative;height:auto;aspect-ratio:16/9;background:#2a2c3b;margin-inline:0}
 #plazaView img{display:block}
-#plazaView figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px;color:white;padding:5% 3% 2.5%;background:linear-gradient(transparent,#101520cf);font:clamp(11px,1.2vw,16px)/1.35 Arial}
+#plazaView{margin-bottom:0}#plazaNote{font:13px/1.5 Arial;color:#515360;margin:8px 0 4vh}#plazaView figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;color:white;padding:5% 3% 2.5%;background:linear-gradient(transparent,#101520cf);font:clamp(11px,1.2vw,16px)/1.35 Arial}
 #plazaView button{background:#faf8ef;color:#2a2c3b;border:0;border-radius:50px;font:inherit;min-height:44px;padding:8px 16px;cursor:pointer}
 @media(max-width:640px){#plazaView{aspect-ratio:1.28}#plazaView button{padding:6px 10px}#plazaView figcaption{padding:32px 10px 10px}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){#plazaView:not(.actual) img{animation:plazaReveal linear both;animation-timeline:view();animation-range:entry 0% exit 75%}@keyframes plazaReveal{from{transform:scale(1.07)}to{transform:scale(1)}}}}
 </style>
 <script>
 (()=>{
-const view=document.getElementById('plazaView'),photo=view.querySelector('img'),label=view.querySelector('span'),toggle=view.querySelector('button')
+const view=document.getElementById('plazaView'),photo=view.querySelector('img'),label=document.getElementById('plazaNote'),toggle=view.querySelector('button')
 toggle.onclick=()=>{
  const actual=!view.classList.contains('actual'),next=new Image()
  toggle.disabled=true
@@ -28,7 +28,7 @@ toggle.onclick=()=>{
  photo.src=next.src
  photo.alt=actual?'Aerial photograph of CINQ Plaza':'CINQ Plaza with an illustrated urban streetscape'
  view.classList.toggle('actual',actual)
- label.textContent=actual?'Actual aerial photo':'AI neighbourhood concept'
+ label.textContent=actual?'Actual aerial photo':'AI-enhanced surroundings'
  toggle.textContent=actual?'View concept ↗':'View actual photo ↗'
  toggle.disabled=false
  }
