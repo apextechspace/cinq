@@ -45,7 +45,11 @@ function recordRequest(array $d):string {
             if($d[$k]!=='')$lines[]=$label.': '.$d[$k];
         $lines[]='https://www.cinqplaza.com/admin/?id='.$id;
         queueMail($id,mailbox(),$d['kind'].' | '.$ref,implode("\n",$lines),$d['email']);
-        queueMail($id,$d['email'],'CINQ Plaza | '.$ref,"Thank you for your interest in CINQ Plaza, Kaduna.\n\nWe received your ".strtolower($d['kind']).". Your reference is $ref. Our leasing team will contact you. This acknowledgement does not confirm a viewing or reserve a space.\n\nInsignia Properties Limited");
+        $next=$d['kind']==='Viewing request'
+            ? "Our leasing team will check availability for ".date('j F Y',strtotime($d['date']))." and contact you to arrange a time. Please wait for confirmation before visiting."
+            : "Our leasing team will review your space requirements and contact you about available options. This enquiry does not reserve a space.";
+        queueMail($id,$d['email'],$d['kind'].' received | '.$ref,
+            "Hello ".$d['person'].",\n\nThank you for your interest in CINQ Plaza, Kaduna. We’ve received your ".strtolower($d['kind']).".\n\n".$next."\n\nIf you need to change any details, reply to this email and include your reference number.");
         return $ref;
     });
 }

@@ -15,6 +15,7 @@ $id=run('SELECT id FROM cq_requests WHERE ref=?',[$ref])->fetchColumn();
 $m=run('SELECT * FROM cq_mail WHERE request_id=? ORDER BY id',[$id])->fetchAll();
 checkIt(count($m)===2&&$m[0]['recipient']===mailbox()&&$m[1]['recipient']===$d['email'],'two correct recipients');
 checkIt(prepareMail($m[1])->preSend(),'SMTP message assembled without sending');
+$receipt=prepareMail($m[1]);checkIt(str_contains($receipt->Body,"Viewing request received")&&str_contains($receipt->Body,$ref)&&str_contains($receipt->AltBody,$ref)&&str_contains($receipt->Body,"Test user"),"personalised HTML and plain text receipt");
 $_SESSION=['actor'=>'test','uid'=>1];
 $_POST=['id'=>$id,'revision'=>1,'status'=>'Viewing scheduled','slot'=>$d['date'].'T14:00','notify'=>'1','notes'=>'Test'];
 manage('update',false);
