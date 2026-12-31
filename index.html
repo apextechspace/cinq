@@ -147,9 +147,10 @@ el('areaSqm').value=size.value
 
 // Set published only after management confirms rates and period.
 // Service and fixed fees use the same period as rent. null means unconfirmed.
-const pricing={published:false,period:'',rate:35000,byFloor:{},servicePerSqm:null,fixedFees:null}
+const pricing={published:false,period:'',rate:null,byFloor:{'Ground floor':50000,'First floor':45000,'Second floor':40000,'Third floor':35000,'Penthouse':45000,'Basement':45000},servicePerSqm:18500,fixedFees:null}
 const live=pricing.published && ['month','year'].includes(pricing.period)
 if(live || location.hash==='#estimate'){
+ levels.push('Basement');floor.add(new Option('Basement',levels.length-1))
  const panel=el('estimate'),slider=el('rentSlider'),save=el('saveQuote')
  panel.hidden=false
  const money=n=>'₦'+n.toLocaleString('en-NG',{maximumFractionDigits:2})
@@ -158,20 +159,21 @@ if(live || location.hash==='#estimate'){
  function update(){
   const level=levels[floor.value]
   const area=Number(size.value),rate=pricing.byFloor[level]??pricing.rate
-  const valid=area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
-  slider.max=String(Math.max(240,Math.ceil(area/40)*40||240))
+  const limit=level==="Basement"?80:level==="Penthouse"?100:380
+  const valid=area<=limit&&area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
+  slider.max=String(limit)
   slider.value=valid?area:40
   const period=live?' per '+pricing.period:''
   el('rentLabel').textContent=live?'Estimated rent'+period:'Sample rent · review only'
-  el('rentWarning').textContent=live?'Subject to confirmation by management.':'Example only. Rates and billing period are unconfirmed.'
+  el('rentWarning').textContent=live?'Subject to confirmation by management.':'Review only. Billing period pending confirmation.'
   save.disabled=!valid
   if(window.gsap)gsap.killTweensOf(meter)
   const output=el('rentTotal')
   if(!valid){
-   output.textContent='—';el('rentDetails').textContent='Choose a floor and enter a positive size.';quote='';return
+   output.textContent='—';el('rentDetails').textContent=level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see rent and service charges.';quote='';return
   }
   const rent=area*rate,service=pricing.servicePerSqm===null?null:area*pricing.servicePerSqm,fees=pricing.fixedFees
-  const lines=[area+' m² × '+money(rate)+'/m²','Service charge '+(service===null?'excluded, pending confirmation':money(service)),'Other fees '+(fees===null?'excluded, pending confirmation':money(fees))]
+  const lines=['Rent · '+area+' m² × '+money(rate)+'/m²','Service charge · '+money(pricing.servicePerSqm)+'/m² × '+area+' = '+money(service),'Rent + service charge '+money(rent+service),'Other fees '+(fees===null?'excluded, pending confirmation':money(fees))]
   if(service!==null&&fees!==null)lines.push('Total'+period+' '+money(rent+service+fees))
   el('rentDetails').textContent=lines.join('\n')
   const draw=()=>output.textContent=money(meter.value)
