@@ -5,3 +5,11 @@
 .plaza-mark{display:block;width:104px;height:auto;max-width:100%;object-fit:contain}.sitefoot .plaza-mark{width:116px}#film nav .plaza-mark{filter:brightness(0) invert(1) drop-shadow(0 1px 4px rgba(0,0,0,.45));background:transparent;padding:0}@media(max-width:740px){nav .plaza-mark{width:84px}}@media(max-height:600px){#film nav .plaza-mark{width:60px}}
 
 :root{--cinq-ink:#2A2C3B}a:has(>.plaza-mark):hover{opacity:1}
+
+.cinq-wa{position:fixed;z-index:90;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:grid;place-items:center;width:54px;height:54px;background:#118456;border-radius:50%;box-shadow:0 4px 18px #0003;border:2px solid white}
+.cinq-wa:hover,.cinq-wa:focus-visible{background:#096641;outline:3px solid #eac882}
+body:has(dialog[open]) .cinq-wa{display:none}
+#film footer{padding-right:62px}
+.sitefoot .leasing-contact{display:flex;flex-wrap:wrap;gap:10px 24px;font:16px/1.5 Arial,sans-serif;color:#2a2c3b}
+.leasing-contact a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){.sitefoot{padding-bottom:90px}.cinq-wa{width:48px;height:48px;right:12px}#film footer{padding-right:52px}#film footer #caption{font-size:9px;letter-spacing:0}}
