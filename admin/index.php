@@ -58,7 +58,7 @@ if($admin&&isset($_GET['csv'])){
     }exit;
 }
 ?>
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CINQ Plaza · Leasing desk</title><link rel="stylesheet" href="desk.css"><body>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=1"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1"><title>CINQ Plaza · Leasing desk</title><link rel="stylesheet" href="desk.css"><body>
 <?php if(!$user):?>
 <main class="signin"><form method="post" class="panel"><img width="122" src="/cinq-plaza.png" alt="CINQ Plaza"><h1>Leasing desk</h1>
 <?php fields('login');?><p role="alert"><?=e($error)?></p><label>Email<input required type="email" name="email" autocomplete="username"></label><label>Password<input required type="password" name="password" autocomplete="current-password"></label><button>Sign in →</button><p>Managed by Insignia Properties Limited</p></form></main>
