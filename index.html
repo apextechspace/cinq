@@ -146,8 +146,8 @@ el('areaSqm').value=size.value
 }
 
 // Set published only after management confirms rates and period.
-// Service and fixed fees use the same period as rent. null means unconfirmed.
-const pricing={published:true,period:'year',rate:null,byFloor:{'Ground floor':50000,'First floor':45000,'Second floor':40000,'Third floor':35000,'Penthouse':45000,'Basement':45000},servicePerSqm:18500,fixedFees:null}
+const feeNotice='Service charges and other fees will be communicated separately.'
+const pricing={published:true,period:'year',rate:null,byFloor:{'Ground floor':50000,'First floor':45000,'Second floor':40000,'Third floor':35000,'Penthouse':45000,'Basement':45000}}
 const live=pricing.published && ['month','year'].includes(pricing.period)
 if(live || location.hash==='#estimate'){
  levels.push('Basement');floor.add(new Option('Basement',levels.length-1))
@@ -164,23 +164,20 @@ if(live || location.hash==='#estimate'){
   slider.max=String(limit)
   slider.value=valid?area:40
   const period=live?' per '+pricing.period:''
-  el('rentLabel').textContent=live?'Estimated total'+period:'Sample rent · review only'
-  el('rentWarning').textContent=live?'Subject to confirmation by management.':'Review only. Billing period pending confirmation.'
+  el('rentLabel').textContent=live?'Estimated annual rent':'Sample rent · review only'
+  el('rentWarning').textContent=live?feeNotice:'Review only. Billing period pending confirmation.'
   save.disabled=!valid
   if(window.gsap)gsap.killTweensOf(meter)
   const output=el('rentTotal')
   if(!valid){
-   output.textContent='—';el('rentDetails').textContent=level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see rent and service charges.';quote='';return
+   output.textContent='—';el('rentDetails').textContent=level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see annual rent.';quote='';return
   }
-  const rent=area*rate,service=pricing.servicePerSqm===null?null:area*pricing.servicePerSqm,fees=pricing.fixedFees
-  const total=rent+service+(fees??0)
-  const lines=['Annual rent · '+money(rate)+'/m² × '+area+' = '+money(rent),'Annual service charge · '+money(pricing.servicePerSqm)+'/m² × '+area+' = '+money(service),fees===null?'Any additional fees are excluded.':'Other fees '+money(fees)]
-  if(service!==null&&fees!==null)lines.push('Total'+period+' '+money(rent+service+fees))
-  el('rentDetails').textContent=lines.join('\n')
+  const rent=area*rate
+  el('rentDetails').textContent=area+' m² × '+money(rate)+' per m² per year'
   const draw=()=>output.textContent=money(meter.value)
-  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.to(meter,{value:total,duration:.32,ease:'power2.out',onUpdate:draw})
-  else{meter.value=total;draw()}
-  quote={level,area,rate,rent,service,fees}
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.to(meter,{value:rent,duration:.32,ease:'power2.out',onUpdate:draw})
+  else{meter.value=rent;draw()}
+  quote={level,area,rate,rent}
  }
  slider.oninput=()=>{size.value=slider.value;units.value=Number(size.value)%40===0&&Number(size.value)<=240?String(Number(size.value)/40):'';update()}
  for(const control of [floor,units])control.addEventListener('change',update)
@@ -213,20 +210,19 @@ function estimatePDF(q,logo){
  label(48,371,'CHARGE',9,'F2',muted)
  label(364,371,'ANNUAL RATE / M\xB2',9,'F2',muted,true)
  label(547,371,'AMOUNT (NGN)',9,'F2',muted,true)
- const items=[['Base rent',q.rate,q.rent],['Service charge',pricing.servicePerSqm,q.service]]
- if(q.fees!==null)items.push(['Other fees',null,q.fees])
+ const items=[['Base rent',q.rate,q.rent]]
  items.forEach(([title,rate,value],i)=>{
  const y=414+43*i
  rect(48,y-27,499,.7,'.83 .83 .81')
  label(48,y,title,12);label(364,y,rate===null?'-':fmt(rate),12,'F1',ink,true);label(547,y,fmt(value),12,'F2',ink,true)
  })
  rect(48,527,499,86,ink);rect(48,527,4,86,gold)
- label(68,576,'Annual total',17,'F2',white)
- label(527,579,'NGN '+fmt(q.rent+q.service+(q.fees??0)),23,'F2',white,true)
+ label(68,576,'Annual rent',17,'F2',white)
+ label(527,579,'NGN '+fmt(q.rent),23,'F2',white,true)
  label(48,660,'Before you proceed',19,'F3')
  label(48,687,live?'Confirm availability and final terms with the leasing team.':'The billing period is pending confirmation from the leasing team.',11,'F1',muted)
  label(48,708,'This estimate does not reserve a space or request payment.',11,'F1',muted)
- if(q.fees===null)label(48,729,'Any additional fees are excluded.',11,'F1',muted)
+ label(48,729,feeNotice,11,'F1',muted)
  rect(48,767,499,.8,gold)
  label(48,791,'Constitution Road, Kaduna, Nigeria',10,'F1',muted)
  label(547,791,'01   /   01',9,'F2',muted,true)
