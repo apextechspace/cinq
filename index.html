@@ -140,7 +140,7 @@ el('areaSqm').value=size.value
 
 // Set published only after management confirms rates and period.
 const serviceRate=18500
-const feeNotice='Other applicable charges will be communicated separately.'
+const feeNotice='Any other applicable fee will be communicated separately.'
 const pricing={published:true,period:'year',rate:null,byFloor:{'Ground floor':50000,'First floor':45000,'Second floor':40000,'Third floor':35000,'Penthouse':45000,'Basement':45000}}
 const live=pricing.published && ['month','year'].includes(pricing.period)
 if(live || location.hash==='#estimate'){
