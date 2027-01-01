@@ -116,7 +116,8 @@ ask=(s=false,viewing=false)=>{purpose.selectedIndex=viewing?1:0;purpose.onchange
 const params=new URLSearchParams(location.search)
 if(params.has('plans'))plan.showModal()
 if(params.has('penthouse'))openSuite()
-if(params.has('request')){
+window.cinqLeaseStart=params.get('request')==='lease'&&!params.has('space')&&!location.hash
+if(params.has('request')&&!window.cinqLeaseStart){
  const key=params.get('space'),idx=['supermarket','dental','homeware','fashion','penthouse'].indexOf(key)
  if(idx>=0)choose(idx)
  ask(idx>=0,params.get('request')==='view')
@@ -260,7 +261,12 @@ function estimatePDF(q,logo){
  update()
  if(location.hash==='#estimate')box.showModal()
 }
-if(location.hash==='#finder')box.showModal()
+if(window.cinqLeaseStart){
+ el('findTitle').textContent='Rental calculator'
+ floor.options[0].textContent='Select a floor'
+ box.showModal()
+ box.scrollTop=0
+}else if(location.hash==='#finder')box.showModal()
 })()</script><style>
 #visitCinq{width:min(96vw,1080px);max-width:none;max-height:96svh;background:#141927;color:#fff;padding:0;overflow:auto}
 #visitCinq::backdrop{background:#080b13e6}
