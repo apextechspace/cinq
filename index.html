@@ -139,7 +139,8 @@ el('areaSqm').value=size.value
 }
 
 // Set published only after management confirms rates and period.
-const feeNotice='Service charges and other fees will be communicated separately.'
+const serviceRate=18500
+const feeNotice='Other applicable charges will be communicated separately.'
 const pricing={published:true,period:'year',rate:null,byFloor:{'Ground floor':50000,'First floor':45000,'Second floor':40000,'Third floor':35000,'Penthouse':45000,'Basement':45000}}
 const live=pricing.published && ['month','year'].includes(pricing.period)
 if(live || location.hash==='#estimate'){
@@ -171,21 +172,24 @@ if(live || location.hash==='#estimate'){
   const valid=!occupied&&area<=limit&&area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
   slider.max=String(limit)
   slider.value=valid?area:40
-  const period=live?' per '+pricing.period:''
-  el('rentLabel').textContent=live?'Estimated annual rent':'Sample rent · review only'
+  el('rentLabel').textContent=live?'Estimated annual cost':'Sample rent · review only'
   el('rentWarning').textContent=live?feeNotice:'Review only. Billing period pending confirmation.'
   save.disabled=!valid;el("findForm").querySelector('button:not([type=button])').disabled=occupied
   if(window.gsap)gsap.killTweensOf(meter)
   const output=el('rentTotal')
   if(!valid){
-   output.textContent='—';el('rentDetails').textContent=occupied?'This floor is currently occupied.':level&&useDatabase&&!rate?'Please contact the leasing team for the current rate.':level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see annual rent.';quote='';return
+   output.textContent='—';el('rentDetails').textContent=occupied?'This floor is currently occupied.':level&&useDatabase&&!rate?'Please contact the leasing team for the current rate.':level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see your annual cost.';quote='';return
   }
-  const rent=area*rate
-  el('rentDetails').textContent=area+' m² × '+money(rate)+' per m² per year'
+  const amount=unitRate=>Math.round(area*unitRate*100)/100
+  const rent=amount(rate),service=amount(serviceRate),total=Math.round((rent+service)*100)/100
+  el('rentDetails').textContent=[
+   'Base rent · '+money(rate)+'/m² × '+area+' m² = '+money(rent),
+   'Service charge · '+money(serviceRate)+'/m² × '+area+' m² = '+money(service)
+  ].join('\n')
   const draw=()=>output.textContent=money(meter.value)
-  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.to(meter,{value:rent,duration:.32,ease:'power2.out',onUpdate:draw})
-  else{meter.value=rent;draw()}
-  quote={level,area,rate,rent}
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.to(meter,{value:total,duration:.32,ease:'power2.out',onUpdate:draw})
+  else{meter.value=total;draw()}
+  quote={level,area,rate,rent,serviceRate,service,total}
  }
  slider.oninput=()=>{size.value=slider.value;units.value=Number(size.value)%40===0&&Number(size.value)<=240?String(Number(size.value)/40):'';update()}
  for(const control of [floor,units])control.addEventListener('change',update)
@@ -218,15 +222,15 @@ function estimatePDF(q,logo){
  label(48,371,'CHARGE',9,'F2',muted)
  label(364,371,'ANNUAL RATE / M\xB2',9,'F2',muted,true)
  label(547,371,'AMOUNT (NGN)',9,'F2',muted,true)
- const items=[['Base rent',q.rate,q.rent]]
+ const items=[['Base rent',q.rate,q.rent],['Service charge',q.serviceRate,q.service]]
  items.forEach(([title,rate,value],i)=>{
  const y=414+43*i
  rect(48,y-27,499,.7,'.83 .83 .81')
  label(48,y,title,12);label(364,y,rate===null?'-':fmt(rate),12,'F1',ink,true);label(547,y,fmt(value),12,'F2',ink,true)
  })
  rect(48,527,499,86,ink);rect(48,527,4,86,gold)
- label(68,576,'Annual rent',17,'F2',white)
- label(527,579,'NGN '+fmt(q.rent),23,'F2',white,true)
+ label(68,576,'Total annual cost',17,'F2',white)
+ label(527,579,'NGN '+fmt(q.total),23,'F2',white,true)
  label(48,660,'Before you proceed',19,'F3')
  label(48,687,live?'Confirm availability and final terms with the leasing team.':'The billing period is pending confirmation from the leasing team.',11,'F1',muted)
  label(48,708,'This estimate does not reserve a space or request payment.',11,'F1',muted)
