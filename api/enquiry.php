@@ -8,7 +8,7 @@ try{
     $floors=run('SELECT floor,rate,availability FROM cq_floors')->fetchAll();
     $ready=extension_loaded('curl')&&extension_loaded('mbstring')&&extension_loaded('openssl')&&run('SELECT COUNT(*) FROM cq_users WHERE active=1')->fetchColumn()>0;
     foreach(['MAIL_HOST','MAIL_USERNAME','MAIL_PASSWORD','TURNSTILE_SITE_KEY','TURNSTILE_SECRET'] as $key)if(cfg($key)==='')$ready=false;
-    if($method==='GET')respond(200,['ready'=>$ready,'site'=>$ready?cfg('TURNSTILE_SITE_KEY'):null,'floors'=>$floors]);
+    if($method==='GET')respond(200,['ready'=>$ready,'site'=>$ready?cfg('TURNSTILE_SITE_KEY'):null,'floors'=>$floors,'spaces'=>spaceSchedule()]);
     if($method!=='POST')respond(405,['error'=>'Method not allowed']);
     if(!$ready)respond(503,['error'=>'Save your draft and try again later.']);
     if(!str_starts_with($_SERVER['CONTENT_TYPE']??'','application/json'))respond(415,['error'=>'JSON required']);

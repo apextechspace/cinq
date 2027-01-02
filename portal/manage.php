@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/core.php';
+require_once __DIR__.'/spaces.php';
 function field(string $name,int $length=200,bool $optional=false):string {
     $v=$_POST[$name]??'';
     if(!is_string($v)||(!$optional&&trim($v)==='')||mb_strlen($v)>$length||($length<=250&&preg_match('/[\r\n]/',$v)))
@@ -50,6 +51,14 @@ function manage(string $action,bool $admin):string {
         }
         if(!$admin)throw new InvalidArgumentException('Administrator access required.');
         switch($action){
+        case 'allocation':
+            $key=field('space_key',50);
+            $next=field('allocated',1);
+            $row=spaceSchedule()[$key]??null;
+            if(!$row||$key==='garden'||!in_array($next,['0','1'],true))throw new InvalidArgumentException('Invalid space');
+            run('INSERT INTO cq_allocations(space_key,allocated) VALUES(?,?) ON DUPLICATE KEY UPDATE allocated=VALUES(allocated)',[$key,(int)$next]);
+            audit($row[0].' · '.$row[1].($next==='1'?' allocated':' reopened'));
+            return '?page=Floors#allocations';
         case 'floor':
             $floor=field('floor');$rate=field('rate');$availability=field('availability');
             if(!ctype_digit($rate)||(int)$rate<1||(int)$rate>99999999||!in_array($availability,AVAIL,true)||

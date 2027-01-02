@@ -30,3 +30,7 @@ CREATE TABLE IF NOT EXISTS cq_templates (
  title VARCHAR(100) PRIMARY KEY, body TEXT NOT NULL
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO cq_templates VALUES ('Viewing follow-up','Thank you for visiting CINQ Plaza. Please let us know if you would like to discuss the next steps.'),('Space requirements','Thank you for your interest in CINQ Plaza. Please confirm your preferred floor, total area and intended business use.');
+
+CREATE TABLE IF NOT EXISTS cq_allocations (
+ space_key VARCHAR(50) PRIMARY KEY, allocated TINYINT NOT NULL
+) ENGINE=InnoDB;

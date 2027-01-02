@@ -9,14 +9,43 @@ header{min-height:0;height:100svh}@media(prefers-reduced-motion:no-preference){#
 <div id=film><header><div id=shots><video muted playsinline preload="auto" poster="arrival.jpg" src="arrival.mp4"></video><video muted playsinline preload="metadata" poster="orbit.jpg" src="orbit.mp4"></video><video muted playsinline preload="metadata" poster="lobby.jpg" src="lobby.mp4"></video></div><nav><a href="/" aria-label="Cinq Plaza home"><img class="plaza-mark" src="/cinq-plaza.png" alt="Cinq Plaza" width="104" height="58"></a><div><a href="about.html">The Plaza</a><a href="#explore">Explore floors</a><a href="spaces.html">Spaces</a><a href="leasing.html">Leasing</a><a href="contact.html">Contact</a><button onclick="plan.showModal()">Floor plans</button></div><button class=pill onclick="document.getElementById('finder').showModal()">Find your space ↗</button></nav>
 <main><small>Kaduna, Nigeria　 /　 Commercial spaces</small><h1>Room for<br><i>ambition.</i></h1><a class=pill href="#explore">Explore The Plaza　　 ↓</a></main>
 <footer><small id=caption>01 / 03　 Arrival · AI concept</small><span id=meter></span><div class=row><button id=pause aria-label="Pause video">Ⅱ</button><button aria-label="Previous scene" onclick="slide(-1)">←</button><button aria-label="Next scene" onclick="slide(1)">→</button></div></footer></header></div>
-<div class=quick><div class="links"><a class="" href="about.html">The Plaza</a><a class="" href="facilities.html">Facilities</a><a class="" href="spaces.html">Spaces</a><a class="" href="gallery.html">Gallery</a><a class="" href="location.html">Location</a><a class="" href="leasing.html">Leasing</a><a class="" href="contact.html">Contact</a></div></div><section id=about><small>The Plaza　 /　 Kaduna, Nigeria</small><div class=story><h2>From shopfront<br>to <i>Urban Farm.</i></h2><p>CINQ brings retail, wellness and hospitality together around a landscaped courtyard. Start with a single 40 m² unit or ask about combining adjacent spaces for a larger business.</p></div><div class=pan><img src="39.jpg" loading="lazy" alt="CINQ Plaza courtyard and entrance render"></div><div class=stats><div>1,700 m²<small>Retail space</small></div><div>1,000+ m²<small>Urban Farm</small></div><div>40 m²<small>Standard unit</small></div></div></section><section id=explore><article><small>CINQ Plaza　 /　 Kaduna</small><h2>Explore <i>CINQ.</i></h2><button id="visitStart" style="color:#ffdfa4;padding:12px 0 22px;text-decoration:underline">Tour the actual building ↗</button><div id=levels></div><p id=info></p><button class=pill onclick="enter()">View design concept　↗</button>　<button onclick="plan.showModal()">View plans</button>　<button onclick="document.getElementById('finder').showModal()">Find your space ↗</button></article><div id=model><div id=building><img src=plaza.png alt="Illustrative view of CINQ Plaza"><div id=pins></div></div><p>AI concept · Select a marker to preview a level. Positions are illustrative.</p></div></section>
+<div class=quick><div class="links"><a class="" href="about.html">The Plaza</a><a class="" href="facilities.html">Facilities</a><a class="" href="spaces.html">Spaces</a><a class="" href="gallery.html">Gallery</a><a class="" href="location.html">Location</a><a class="" href="leasing.html">Leasing</a><a class="" href="contact.html">Contact</a></div></div><section id=about><small>The Plaza　 /　 Kaduna, Nigeria</small><div class=story><h2>From shopfront<br>to <i>Urban Farm.</i></h2><p>CINQ brings retail, wellness and hospitality together around a landscaped courtyard. Start with a single 40 m² unit or ask about combining adjacent spaces for a larger business.</p></div><div class=pan><img src="39.jpg" loading="lazy" alt="CINQ Plaza courtyard and entrance render"></div><div class=stats><div>1,700 m²<small>Retail space</small></div><div>1,000+ m²<small>Urban Farm</small></div><div>40 m²<small>Standard unit</small></div></div></section><section id=explore><article><small>CINQ Plaza　 /　 Kaduna</small><h2>Explore <i>CINQ.</i></h2><button id="visitStart" style="color:#ffdfa4;padding:12px 0 22px;text-decoration:underline">Tour the actual building ↗</button><div id=levels></div><p id=info></p><button class=pill onclick="enter()">View design concept　↗</button>　<button onclick="plan.showModal()">View plans</button><p><a href="#allocation" style="color:#ffdfa4;text-decoration:underline">Space use &amp; allocation ↓</a></p>　<button onclick="document.getElementById('finder').showModal()">Find your space ↗</button></article><div id=model><div id=building><img src=plaza.png alt="Illustrative view of CINQ Plaza"><div id=pins></div></div><p>AI concept · Select a marker to preview a level. Positions are illustrative.</p></div></section>
+<style>
+#allocation{background:#f9f8ef;color:#132336;padding-block:clamp(48px,6vw,100px)}
+#allocation h2{font-size:clamp(40px,5.3vw,86px);margin:18px 0}
+#allocation p{max-width:65ch;font:17px/1.55 Arial}
+#allocation .picker{display:flex;align-items:center;gap:16px;margin:26px 0;flex-wrap:wrap}
+#allocation select{width:auto;min-width:180px;margin:0;border:1px solid #acafa9;border-radius:24px;padding:11px 18px;font:16px Arial;background:white;color:inherit}
+#allocation details{padding:0;border-top:1px solid #13233635}
+#allocation summary{display:flex;align-items:center;gap:14px;list-style:none;padding:21px 0;font:clamp(23px,2.1vw,34px) Georgia}
+#allocation summary::-webkit-details-marker{display:none}
+#allocation summary span{margin-left:auto;font:14px Arial;color:#496157}
+#allocation summary:after{content:'+';width:26px;text-align:center}
+#allocation details[open] summary:after{content:'−'}
+#allocation .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding-bottom:22px}
+#allocation .room-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;background:white;color:inherit;border:1px solid #11223a24;padding:20px;border-radius:6px;font:15px/1.4 Arial;min-width:0}
+#allocation button.room-card:hover,#allocation button.room-card:focus-visible{border-color:#89631e;background:#fff9ea}
+#allocation .room-card strong{font:23px/1.15 Georgia}
+#allocation .room-card b{margin-top:auto;color:#19604a;font:600 14px Arial}
+#allocation .taken{background:#e5eee8}
+#allocation .taken b{padding:5px 11px;border-radius:20px;background:#cee3d7}
+@media(max-width:540px){#allocation summary{gap:5px}#allocation summary span{font-size:12px}#allocation .room-card{gap:6px;padding:15px}}
+</style>
+<section id="allocation" aria-labelledby="alloc-title">
+<small>CINQ Plaza　 /　 Leasing</small>
+<h2 id="alloc-title">Space use &amp; <i>allocation.</i></h2>
+<p>Explore suggested uses by floor. Select a space to estimate annual rent and service charges. You can describe a different business in your enquiry.</p>
+<div class="picker"><label for="spaceFilter">Filter by floor</label><select id="spaceFilter"><option value="">All floors</option></select></div>
+<div id="schedule" aria-live="polite">Loading spaces…</div>
+<p>Units start at 40 m². The leasing team will confirm availability and whether units can be combined.</p>
+</section>
 <section id=collection><small>Design concepts　 /　 CINQ Plaza</small><h2>Find your <i>space.</i></h2><p>Photos illustrate possible uses for each space. The leasing team can confirm sizes and availability.</p><div class=choices></div><div class=catalog></div></section><section id=tour><div><div id=frame><img id=scene alt="Illustrative space design"></div><p style="margin:12px 0 0"><a href="#collection">← Back to design concepts</a></p></div><article><small id=floor></small><h2 id=room></h2><p id=detail></p><p id=copySpace></p><button id=walk onclick="openSuite()">Open 360° tour ↗</button><button class="pill dark" onclick="ask(true)">Enquire about this space ↗</button><p><a href="#explore">↑ Return to floor selector</a></p></article></section>
 <section id=leasing><div><small>Leasing　 /　 CINQ Plaza</small><h2>Plan your <i>move.</i></h2><p>Tell the team what you need, from a single shopfront to a combination of units. Select an enquiry or propose a viewing date.</p><button class=pill onclick="ask()">Start enquiry ↗</button> <button onclick="document.getElementById('finder').showModal()">Find your space ↗</button> <button onclick="ask(false,true)">Plan a viewing ↗</button></div><div><details open><summary>How much space can I request?</summary><p>Spaces are lettable in 40 m² units. You can request a single unit or multiple units.</p></details><details><summary>Can I bring my own designer?</summary><p>Yes. You can bring your own designer and contractor or ask the CINQ team for help with design and fit-out. Choose your preference on the enquiry form.</p></details><details><summary>How do I arrange a viewing?</summary><p>Select “Plan a viewing” and choose your preferred date. Contact the leasing team to confirm your appointment and any viewing fee. A viewing does not reserve a space.</p></details></div></section><a class="cinq-wa" href="https://wa.me/2349110111133?text=Hello%20CINQ%20Plaza%2C%20I%27d%20like%20to%20enquire%20about%20leasing%20a%20space." target="_blank" rel="noopener noreferrer" aria-label="Chat with CINQ Plaza on WhatsApp" title="Chat on WhatsApp"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.8 22.4A12.2 12.2 0 1 1 10 26.7L3.9 28.4Z" fill="none" stroke="white" stroke-width="2.2"/><path fill="white" d="M11.2 9c-.6 0-2.2 1.5-2.2 3.4 0 3.9 6.2 10.1 10.4 10.1 2 0 3.6-1.4 3.6-3.1 0-.4-3.7-2.3-4.1-2.1l-1.6 1.9q-3.3-1.4-4.7-4.5l1.5-1.9L12.6 9Z"/></svg></a><div class=sitefoot><a href="/"><img class="plaza-mark" src="/cinq-plaza.png" alt="Cinq Plaza" width="104" height="58"></a><div class="links"><a class="" href="about.html">The Plaza</a><a class="" href="facilities.html">Facilities</a><a class="" href="spaces.html">Spaces</a><a class="" href="gallery.html">Gallery</a><a class="" href="location.html">Location</a><a class="" href="leasing.html">Leasing</a><a class="" href="contact.html">Contact</a></div><div class="leasing-contact"><span style="display:grid;gap:10px"><span>Facility manager</span><img src="/insignia.svg" width="134" height="24" alt="" style="width:134px;height:auto;margin:3px 0"><span>Insignia Properties Limited</span></span><a href="tel:+2349110111133">0911 011 1133</a><a href="mailto:hello@cinqplaza.com">hello@cinqplaza.com</a></div><small>Kaduna, Nigeria · Concept preview · Availability subject to confirmation</small></div>
 <dialog id=plan><button class="pill dark" id=close onclick="plan.close()">Close ×</button><img src=plan.png alt="CINQ Plaza floor plans"></dialog>
-<dialog id=enquiry><div class=row><strong>Lease a space</strong><button onclick="enquiry.close()">Close ×</button></div><p id=notice>Preview mode. Save your request locally. No details will be sent or appointment booked.</p><form id=request><label>Request<select id=purpose><option>Leasing enquiry</option><option>Viewing request</option></select></label><label>Preferred viewing date<input type=date id=visitDate></label><p id="preferredFloor" hidden></p><label>Intended space use<input id=unit required maxlength=200 placeholder="e.g. Pharmacy, dental clinic or fashion boutique"></label><label>Your full name<input id=person autocomplete=name maxlength=200 required></label><label>Your business name<input id=business autocomplete=organization maxlength=200 required></label><label>Email<input id=contact type=email required maxlength=200></label><label>Phone (optional)<input id=phone type=tel maxlength=35></label><label>Fit-out preference<select id=fit><option>Discuss options</option><option>My own design and contractor</option><option>CINQ design only</option><option>CINQ design and fit-out</option><option>My design with CINQ fit-out</option></select></label><label>Size (m²)<input type=number min=1 step=any id=areaSqm placeholder="e.g. 40, 80 or 120"></label><label id=permission hidden><input id=consent type=checkbox>I agree to share these details with CINQ management for this request and receive an email acknowledgement.</label><div id=verification></div><button hidden id=sendRequest class="pill dark">Send request ↗</button> <button type=button id=download>Save draft ↓</button><p role=status id=statusText></p></form></dialog>
+<dialog id=enquiry><div class=row><strong>Lease a space</strong><button onclick="enquiry.close()">Close ×</button></div><p id=notice>Preview mode. Save your request locally. No details will be sent or appointment booked.</p><form id=request><label>Request<select id=purpose><option>Leasing enquiry</option><option>Viewing request</option></select></label><label>Preferred viewing date<input type=date id=visitDate></label><p id="preferredFloor" hidden></p><label>Intended space use<input id=unit required maxlength=200 placeholder="e.g. Pharmacy, dental clinic or fashion boutique"></label><label>Your full name<input id=person autocomplete=name maxlength=200 required></label><label>Your business name<input id=business autocomplete=organization maxlength=200 required></label><label>Email<input id=contact type=email required maxlength=200></label><label>Phone (optional)<input id=phone type=tel maxlength=35></label><label>Fit-out preference<select id=fit><option>Discuss options</option><option>My own design and contractor</option><option>CINQ design only</option><option>CINQ design and fit-out</option><option>My design with CINQ fit-out</option></select></label><label>Size (m²)<input type=number min=40 step=0.01 id=areaSqm placeholder="e.g. 40, 80 or 120"></label><label id=permission hidden><input id=consent type=checkbox>I agree to share these details with CINQ management for this request and receive an email acknowledgement.</label><div id=verification></div><button hidden id=sendRequest class="pill dark">Send request ↗</button> <button type=button id=download>Save draft ↓</button><p role=status id=statusText></p></form></dialog>
 <script src=gsap.js></script><script>
 const spacePhoto=id=>({'gym':'media/r31.webp',343:'media/clinic.webp',352:'media/r9.webp',257:'343.jpg',350:'media/r49.webp',259:'media/r18.webp'})[id]||id+'.jpg'
-const data=[['Ground floor','Supermarket','240 m²',352],['First floor','Dental clinic','80 m²',343],['Second floor','Homeware & décor','100 m²',259],['Third floor','Fashion boutique','80 m²',257],['Penthouse','Wellness terrace','40 m² inside + 60 m² outside',350]]
+const data=[['Ground floor','Supermarket','160 m²',352],['First floor','Dental clinic','80 m²',343],['Second floor','Homeware & décor','100 m²',259],['Third floor','Fashion & accessories, cosmetics & perfumery','160 m²',257],['Penthouse','Wellness terrace','40 m² inside + 60 m² outside',350]]
 let n=0,j=0,angle=-34,x=null;const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function animate(el,o){if(motion)gsap.from(el,{duration:1,ease:'power3.out',overwrite:true,...o})}
 animate('main>*',{y:40,opacity:0,stagger:.1});
@@ -121,19 +150,23 @@ if(params.has('request')&&!window.cinqLeaseStart){
  const key=params.get('space'),idx=['supermarket','dental','homeware','fashion','penthouse'].indexOf(key)
  if(idx>=0)choose(idx)
  ask(idx>=0,params.get('request')==='view')
- if(key==='pharmacy'||key==='fitness'){unit.value=key==='pharmacy'?'Pharmacy':'Fitness centre';document.getElementById('areaSqm').value=key==='pharmacy'?200:160}
+ if(key==='pharmacy'||key==='fitness'){unit.value=key==='pharmacy'?'Pharmacy':'Fitness centre';document.getElementById('areaSqm').value=key==='pharmacy'?100:160}
 }
 })()
-</script><style>#finder [hidden]{display:none!important}</style><dialog id="finder" aria-labelledby="findTitle" style="color:#2A2C3B;max-height:90svh"><button style="float:right" onclick="this.closest('dialog').close()">Close ×</button><small>CINQ Plaza</small><h3 id="findTitle" style="font-size:32px;margin:20px 0">Find your space</h3><form id="findForm"><label>Floor<select id="chooseFloor"><option value="">All floors</option></select></label><label>Standard units<select id="chooseUnits"><option value="">Custom size</option><option value="1">1 unit · 40 m²</option><option value="2">2 units · 80 m²</option><option value="3">3 units · 120 m²</option><option value="4">4 units · 160 m²</option><option value="5">5 units · 200 m²</option><option value="6">6 units · 240 m²</option></select></label><label>Size (m²)<input id="chooseSize" type="number" min="1" step="any" required></label><div id="estimate" hidden style="padding:18px;background:#2A2C3B;color:#faf8ef;border-radius:12px;margin-bottom:14px"><label>Adjust area (m²)<input type="range" min="1" max="240" step="1" id="rentSlider" style="padding:0;accent-color:#ecce92"></label><div id="rentLabel"></div><strong id="rentTotal" style="font:32px Georgia;overflow-wrap:anywhere"></strong><div aria-live="polite" id="rentDetails" style="white-space:pre-line;line-height:1.6;font-size:14px;margin:10px 0"></div><div id="rentWarning" style="color:#ecce92;font-size:14px"></div><button type="button" id="saveQuote" style="color:inherit;text-decoration:underline;margin-top:14px">Download estimate (PDF) ↓</button></div><p style="font-size:15px">Please confirm availability with the leasing team.</p><button class="pill dark">Continue to enquiry →</button></form></dialog><script>(()=>{
+</script><style>#finder [hidden]{display:none!important}</style><dialog id="finder" aria-labelledby="findTitle" style="color:#2A2C3B;max-height:90svh"><button style="float:right" onclick="this.closest('dialog').close()">Close ×</button><small>CINQ Plaza</small><h3 id="findTitle" style="font-size:32px;margin:20px 0">Rental calculator</h3><form id="findForm"><label>Floor<select id="chooseFloor"><option value="">All floors</option></select></label><label>Standard units<select id="chooseUnits"><option value="">Custom size</option><option value="1">1 unit · 40 m²</option><option value="2">2 units · 80 m²</option><option value="3">3 units · 120 m²</option><option value="4">4 units · 160 m²</option><option value="5">5 units · 200 m²</option><option value="6">6 units · 240 m²</option></select></label><label>Size (m²)<input id="chooseSize" type="number" min="40" step="any" required></label><div id="estimate" hidden style="padding:18px;background:#2A2C3B;color:#faf8ef;border-radius:12px;margin-bottom:14px"><label>Adjust area (m²)<input type="range" min="40" max="240" step="1" id="rentSlider" style="padding:0;accent-color:#ecce92"></label><div id="rentLabel"></div><strong id="rentTotal" style="font:32px Georgia;overflow-wrap:anywhere"></strong><div aria-live="polite" id="rentDetails" style="white-space:pre-line;line-height:1.6;font-size:14px;margin:10px 0"></div><div id="rentWarning" style="color:#ecce92;font-size:14px"></div><button type="button" id="saveQuote" style="color:inherit;text-decoration:underline;margin-top:14px">Download estimate (PDF) ↓</button></div><p style="font-size:15px">Please confirm availability with the leasing team.</p><button class="pill dark">Continue to enquiry →</button></form></dialog><script>(()=>{
 const el=id=>document.getElementById(id),box=el('finder'),floor=el('chooseFloor'),size=el('chooseSize'),units=el('chooseUnits')
 const levels=['Ground floor','First floor','Second floor','Third floor','Penthouse']
 levels.forEach((v,i)=>floor.add(new Option(v,i)))
 units.value='1';size.value=40
 units.onchange=()=>{if(units.value)size.value=40*units.value;else size.focus()}
 size.oninput=()=>units.value=''
+let suggested=null
+box.addEventListener('close',()=>{suggested=null})
 el('findForm').onsubmit=e=>{
 e.preventDefault()
+const selection=suggested
 box.close();ask()
+if(selection?.level===levels[floor.value])el('unit').value=selection.title
 el('preferredFloor').textContent=levels[floor.value]||''
 el('preferredFloor').hidden=!levels[floor.value]
 el('areaSqm').value=size.value
@@ -151,35 +184,96 @@ if(live || location.hash==='#estimate'){
  const money=n=>'₦'+n.toLocaleString('en-NG',{maximumFractionDigits:2})
  const meter={value:0}
  let quote=''
- const availability={}
+ const availability={},capacity={}
  const useDatabase=['www.cinqplaza.com','cinqplaza.com'].includes(location.hostname)
  if(useDatabase)pricing.byFloor={}
- window.cinqConfig?.then(config=>{
+ const filter=el('spaceFilter'),schedule=el('schedule')
+ const node=(tag,text,cls)=>{
+  const element=document.createElement(tag)
+  if(text)element.textContent=text
+  if(cls)element.className=cls
+  return element
+ }
+ function showSchedule(spaces){
+  schedule.replaceChildren()
+  const rows=Object.values(spaces)
+  for(const level of new Set(rows.map(r=>r[0]))){
+   const rooms=rows.filter(r=>r[0]===level)
+   const available=rooms.filter(r=>!r[3])
+   capacity[level]=available.reduce((sum,r)=>sum+r[2],0)
+   const occupied=availability[level]==='Occupied'
+   const index=levels.indexOf(level)
+   if(index>=0){
+    const opt=floor.options[index+1]
+    opt.disabled=occupied||!available.length
+    opt.textContent=level+(occupied?' · Occupied':!available.length?' · Allocated':availability[level]==='Limited'?' · Limited':'')
+   }
+   filter.add(new Option(level,level))
+   const group=node('details'),summary=node('summary',level),grid=node('div','','rooms')
+   group.dataset.level=level
+   group.open=level==='Ground floor'
+   summary.append(node('span',occupied?'Occupied':!available.length?'Allocated':rooms.length===1?'1 space':rooms.length+' spaces'))
+   group.append(summary,grid)
+   for(const [,title,area,taken,note] of rooms){
+    const locked=taken||occupied||index<0
+    const card=node(locked?'div':'button','','room-card'+(locked?' taken':''))
+    card.append(node('strong',title),node('span',(level==='Garden'?'1,000+':area)+' m²'))
+    if(note)card.append(node('span',note))
+    card.append(node('b',taken?'✓ Allocated':locked?'Occupied':'Calculate rent →'))
+    if(!locked){
+     card.type='button'
+     card.setAttribute('aria-haspopup','dialog')
+     card.onclick=()=>{
+      floor.value=String(index)
+      size.value=String(area)
+      units.value=area%40===0?String(area/40):''
+      suggested={title,level}
+      update()
+      box.showModal()
+      box.scrollTop=0
+     }
+    }
+    grid.append(card)
+   }
+   schedule.append(group)
+  }
+  filter.onchange=()=>{
+   for(const group of schedule.children){
+    group.hidden=!!filter.value&&group.dataset.level!==filter.value
+    group.open=filter.value?group.dataset.level===filter.value:group.dataset.level==='Ground floor'
+   }
+  }
+ }
+ window.cinqConfig.then(async config=>{
   for(const row of config.floors||[]){
    if(!levels.includes(row.floor))continue
    pricing.byFloor[row.floor]=Number(row.rate)
    availability[row.floor]=row.availability
-   const option=floor.options[levels.indexOf(row.floor)+1]
-   option.disabled=row.availability==='Occupied'
-   option.textContent=row.floor+(row.availability==='Enquire'?'':' · '+row.availability)
   }
+  const spaces=useDatabase?config.spaces:await fetch('/spaces.json').then(r=>r.json())
+  if(!spaces)throw Error()
+  showSchedule(spaces)
   update()
+ }).catch(()=>{
+  filter.disabled=true
+  schedule.textContent='Space details are temporarily unavailable. Please contact the leasing team.'
  })
  function update(){
   const level=levels[floor.value]
   const area=Number(size.value),rate=pricing.byFloor[level]??pricing.rate
-  const limit=level==="Basement"?80:level==="Penthouse"?100:380
-  const occupied=availability[level]==='Occupied'
-  const valid=!occupied&&area<=limit&&area>=1&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
-  slider.max=String(limit)
+  const limit=capacity[level]??380
+  const occupied=availability[level]==='Occupied'||limit===0
+  if(suggested&&suggested.level!==level)suggested=null
+  const valid=!occupied&&area<=limit&&area>=40&&Number.isFinite(area*rate)&&rate>0&&(!Object.keys(pricing.byFloor).length||level)
+  slider.max=String(Math.max(40,limit))
   slider.value=valid?area:40
   el('rentLabel').textContent=live?'Estimated annual cost':'Sample rent · review only'
   el('rentWarning').textContent=live?feeNotice:'Review only. Billing period pending confirmation.'
-  save.disabled=!valid;el("findForm").querySelector('button:not([type=button])').disabled=occupied
+  save.disabled=!valid;el("findForm").querySelector('button:not([type=button])').disabled=!!level&&!valid
   if(window.gsap)gsap.killTweensOf(meter)
   const output=el('rentTotal')
   if(!valid){
-   output.textContent='—';el('rentDetails').textContent=occupied?'This floor is currently occupied.':level&&useDatabase&&!rate?'Please contact the leasing team for the current rate.':level?'Enter a size from 1 to '+limit+' m² for this estimate.':'Select a floor above to see your annual cost.';quote='';return
+   output.textContent='—';el('rentDetails').textContent=occupied?'This floor is currently occupied.':level&&useDatabase&&!rate?'Please contact the leasing team for the current rate.':level?'Enter a size from 40 to '+limit+' m² for this estimate.':'Select a floor above to see your annual cost.';quote='';return
   }
   const amount=unitRate=>Math.round(area*unitRate*100)/100
   const rent=amount(rate),service=amount(serviceRate),total=Math.round((rent+service)*100)/100

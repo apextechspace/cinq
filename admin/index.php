@@ -121,8 +121,16 @@ elseif($page==='Floors'):?>
 <p>Annual rent in NGN per m². Changes apply to the public calculator.</p>
 <?php foreach(run('SELECT * FROM cq_floors ORDER BY FIELD(floor,"Basement","Ground floor","First floor","Second floor","Third floor","Penthouse")') as $r):?>
 <form class="tools" method="post"><?php fields('floor');?><input name="floor" readonly value="<?=e($r['floor'])?>"><input type="number" aria-label="Annual rate" min="1" required name="rate" value="<?=$r['rate']?>" <?=$admin?'':'readonly'?>><select aria-label="Availability" name="availability" <?=$admin?'':'disabled'?>><?php options(AVAIL,$r['availability']);?></select><?php if($admin):?><button>Update</button><?php endif;?></form>
-<?php endforeach;
-elseif($page==='Reports'):?>
+<?php endforeach;?>
+<h2 id="allocations">Space use &amp; allocation</h2>
+<p>Allocated spaces are excluded from estimates. An occupied floor overrides individual settings. The Urban Farm is outside the leasing programme.</p>
+<?php foreach(spaceSchedule() as $key=>[$level,$use,$area,$taken]): if($key==='garden')continue;?>
+<form class="tools" method="post"><?php fields('allocation');?><input type="hidden" name="space_key" value="<?=e($key)?>">
+<strong><?=e($level.' · '.$use.' · '.$area.' m²')?></strong>
+<select name="allocated" aria-label="<?=e($level.' '.$use)?>" <?=$admin?'':'disabled'?>><option value="0" <?=$taken?'':'selected'?>>Enquire</option><option value="1" <?=$taken?'selected':''?>>Allocated</option></select>
+<?php if($admin):?><button>Update</button><?php endif;?></form>
+<?php endforeach;?>
+<?php elseif($page==='Reports'):?>
 <a class="btn" href="?csv=1">Download enquiries CSV</a><h2>Requests by stage</h2>
 <?php foreach(run('SELECT status, COUNT(*) total FROM cq_requests GROUP BY status') as $r):?><p><?=e($r['status'])?> · <?=$r['total']?></p><?php endforeach;
 elseif($page==='Inbox'):

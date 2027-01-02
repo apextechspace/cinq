@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/core.php';
+require_once __DIR__.'/spaces.php';
 function validateRequest(array $input):array {
     $data=[];
     foreach(['kind','unit','person','business','email','phone','floor','fit','size','date','token'] as $key){
@@ -11,8 +12,8 @@ function validateRequest(array $input):array {
     if(($input['consent']??false)!==true||!$data['person']||!$data['business']||!$data['unit']||!$data['token']||!address($data['email'])
         ||!in_array($data['kind'],['Viewing request','Leasing enquiry'],true))
         throw new InvalidArgumentException('Complete your contact details and consent.');
-    if($data['size']!==''&&(!preg_match('/^\d{1,8}(\.\d{1,2})?$/D',$data['size'])||(float)$data['size']<1))
-        throw new InvalidArgumentException('Enter an area of at least 1 m² with up to two decimals.');
+    if($data['size']!==''&&(!preg_match('/^\d{1,8}(\.\d{1,2})?$/D',$data['size'])||(float)$data['size']<40))
+        throw new InvalidArgumentException('Enter an area of at least 40 m² with up to two decimals.');
     if($data['kind']==='Viewing request'){
         $d=DateTimeImmutable::createFromFormat('!Y-m-d',$data['date']);
         if(!$d||$d->format('Y-m-d')!==$data['date']||$data['date']<date('Y-m-d'))throw new InvalidArgumentException('Choose a valid viewing date.');
@@ -33,6 +34,8 @@ function recordRequest(array $d):string {
         if($d['floor']!==''){
             $flag=run('SELECT availability FROM cq_floors WHERE floor=? FOR UPDATE',[$d['floor']])->fetchColumn();
             if(!$flag||$flag==='Occupied')throw new InvalidArgumentException('Please select an available floor.');
+            $remaining=remainingArea(spaceSchedule(),$d["floor"]);
+            if(!$remaining||(float)$d["size"]>$remaining)throw new InvalidArgumentException("Availability has changed. Please review the floor and size.");
         }
         $q=run('INSERT INTO cq_requests(ref,fingerprint,created,kind,person,business,email,phone,unit,floor,fit,area,preferred,consent_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id',
         [$ref,$fingerprint,now(),$d['kind'],$d['person'],$d['business'],$d['email'],$d['phone'],$d['unit'],$d['floor'],$d['fit'],$d['size']===''?null:$d['size'],$d['date']?:null,now()]);

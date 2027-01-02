@@ -1,0 +1,22 @@
+{
+ "basement-c":["Basement","Processing facility",80,true],
+ "ground-a":["Ground floor","Pharmacy",100,false],
+ "ground-b":["Ground floor","Supermarket",160,false],
+ "ground-c":["Ground floor","Processing facility",80,true],
+ "ground-annex":["Ground floor","Admin office",40,true],
+ "first-a":["First floor","Pharmacy",100,false],
+ "first-b1":["First floor","ENT clinic",80,false],
+ "first-b2":["First floor","Dental clinic",80,false],
+ "first-c":["First floor","Eye clinic",80,false],
+ "first-annex":["First floor","Diagnostic laboratory",40,false],
+ "second-a":["Second floor","Homeware & décor",100,false],
+ "second-b":["Second floor","Fitness centre",160,false,"Ladies 80 m² · Gents 80 m²"],
+ "second-c":["Second floor","Coworking space",80,true],
+ "second-annex":["Second floor","Gift store",40,false],
+ "third-a":["Third floor","Wellness centre",100,false],
+ "third-b":["Third floor","Fashion & accessories, cosmetics & perfumery",160,false],
+ "third-c":["Third floor","Ladies’ hair salon",80,false],
+ "third-annex":["Third floor","Outdoor lounge & playground",40,false],
+ "penthouse-a":["Penthouse","Wellness centre",100,false,"Indoor 40 m² · Outdoor 60 m²"],
+ "garden":["Garden","Urban Farm",1000,true]
+}
